@@ -1,0 +1,12 @@
+{% extends 'books/base.html' %}
+{% block content %}
+  <h2>Available Books</h2>
+  {% for book in books %}
+    <div class="book-card">
+      <a href="{% url 'book_detail' book.id %}">{{ book.title }}</a>
+      <p>by {{ book.author }} | ⭐ {{ book.rating }} | 📅 {{ book.year }}</p>
+    </div>
+  {% empty %}
+    <p>No books available. Add one!</p>
+  {% endfor %}
+{% endblock %}

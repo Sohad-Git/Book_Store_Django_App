@@ -1,0 +1,100 @@
+{% extends 'books/base.html' %}
+{% block content %}
+
+<style>
+  .register-container {
+    max-width: 500px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .register-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+    color: #333;
+  }
+
+  .register-container label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+  }
+
+  .register-container input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+
+  .register-container small {
+    display: block;
+    margin-top: -8px;
+    margin-bottom: 15px;
+    font-size: 13px;
+    color: #666;
+  }
+
+  .register-container ul {
+    margin-top: -5px;
+    margin-bottom: 15px;
+    padding-left: 20px;
+    color: #666;
+    font-size: 13px;
+  }
+
+  .register-container .errorlist {
+    color: red;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  .register-container button {
+    background-color: #4a4e69;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    width: 100%;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  .register-container button:hover {
+    background-color: #3b3f59;
+  }
+</style>
+
+<div class="register-container">
+  <h2>{{ page_title }}</h2>
+
+  <form method="POST">
+    {% csrf_token %}
+
+    {% for field in form %}
+      <div>
+        <label>{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}
+          <small>{{ field.help_text|safe }}</small>
+        {% endif %}
+        {% for error in field.errors %}
+          <p class="errorlist">{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endfor %}
+
+    <button type="submit">{{ button_text }}</button>
+  </form>
+</div>
+
+{% endblock %}
